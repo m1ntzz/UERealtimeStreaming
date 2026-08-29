@@ -40,7 +40,7 @@ The repository includes the required NVENC API headers and the pinned Win64 ZLMe
 
 ### Installation
 
-1. Copy `Plugins/UERealtimeStreaming` into the root of an Unreal project.
+1. Clone or copy this repository to `<YourProject>/Plugins/UERealtimeStreaming`.
 2. Set **Project Settings > Platforms > Windows > Default RHI** to DirectX 11, or launch with `-d3d11`.
 3. Regenerate the Visual Studio project files.
 4. Build the Editor or packaged target and enable **UE Realtime Streaming** if necessary.
@@ -108,7 +108,7 @@ The UE module installs its ticker at module startup, but expensive streaming res
 
 ### Low-latency configuration
 
-When **ZLM Ini Path** is empty, the plugin automatically loads `Plugins/UERealtimeStreaming/Config/ZLMediaKit.ini`:
+When **ZLM Ini Path** is empty, the plugin automatically loads `Config/ZLMediaKit.ini` from the plugin directory:
 
 ```ini
 [protocol]
@@ -138,7 +138,7 @@ For a reliable wired LAN, configure the RTSP player to request RTP over UDP. `rt
 
 - NVIDIA NVENC API headers: `nv-codec-headers` tag `n12.1.14.1`, commit `7c8e7fc751f803c672b42c37d9199c8a4f98b327`.
 - ZLMediaKit: commit `70bd146aa6320d6b0675aa10b5379deef8c3690b`.
-- ZLMediaKit's license is included at `Plugins/UERealtimeStreaming/ThirdParty/ZLMediaKit/LICENSE`.
+- ZLMediaKit's license is included at `ThirdParty/ZLMediaKit/LICENSE`.
 
 This project is released under the [MIT License](LICENSE). Third-party components remain subject to their respective license terms.
 
@@ -180,7 +180,7 @@ UTextureRenderTarget2D
 
 ### 安装方法
 
-1. 将 `Plugins/UERealtimeStreaming` 复制到 UE 项目根目录。
+1. 将本仓库克隆或复制到 `<你的项目>/Plugins/UERealtimeStreaming`。
 2. 在**项目设置 > 平台 > Windows > 默认 RHI**中选择 DirectX 11，或使用 `-d3d11` 参数启动。
 3. 重新生成 Visual Studio 项目文件。
 4. 编译 Editor 或打包目标，必要时启用 **UE Realtime Streaming** 插件。
@@ -248,7 +248,7 @@ UE 模块启动时只注册 Ticker，耗时资源采用延迟初始化。调用 
 
 ### 低延迟配置
 
-当项目设置中的 **ZLM Ini Path** 为空时，插件会自动加载 `Plugins/UERealtimeStreaming/Config/ZLMediaKit.ini`。默认配置关闭额外的发送节奏和合并写，并通过 `rtsp.lowLatency=1` 跳过 RTSP 一帧缓存。
+当项目设置中的 **ZLM Ini Path** 为空时，插件会自动加载插件目录下的 `Config/ZLMediaKit.ini`。默认配置关闭额外的发送节奏和合并写，并通过 `rtsp.lowLatency=1` 跳过 RTSP 一帧缓存。
 
 可靠的有线局域网环境中，建议播放器主动协商 RTP/UDP。当前保持 `rtp.lowLatency=0`，因为没有强制 H.264 单 Slice 时开启该选项可能导致花屏。若目标是低于 100ms，建议使用 60 FPS，并将播放器的 RTP、硬解码和显示队列分别控制在一帧以内。
 
@@ -263,7 +263,7 @@ UE 模块启动时只注册 Ticker，耗时资源采用延迟初始化。调用 
 
 - NVIDIA NVENC API 头文件：`nv-codec-headers` 标签 `n12.1.14.1`，提交 `7c8e7fc751f803c672b42c37d9199c8a4f98b327`。
 - ZLMediaKit：提交 `70bd146aa6320d6b0675aa10b5379deef8c3690b`。
-- ZLMediaKit 许可证位于 `Plugins/UERealtimeStreaming/ThirdParty/ZLMediaKit/LICENSE`。
+- ZLMediaKit 许可证位于 `ThirdParty/ZLMediaKit/LICENSE`。
 
 本项目采用 [MIT 许可证](LICENSE)；第三方组件继续遵循各自的许可证条款。
 
@@ -271,7 +271,10 @@ UE 模块启动时只注册 Ticker，耗时资源采用延迟初始化。调用 
 
 ```text
 .
-├── Plugins/UERealtimeStreaming/   # Ready-to-use UE4 plugin / 可直接使用的 UE4 插件
+├── Config/                        # Plugin and ZLMediaKit defaults / 插件与 ZLM 默认配置
+├── Source/                        # UE4 module source / UE4 模块源码
+├── ThirdParty/                    # NVENC headers and ZLMediaKit / 第三方依赖
+├── UERealtimeStreaming.uplugin    # Plugin descriptor / 插件描述文件
 ├── UE4 RenderTarget2D 低延迟 RTSP 多路分发方案设计文档.md
 └── README.md
 ```
