@@ -1,6 +1,9 @@
 # Local dependency source/build cache
 .thirdparty-build/
 
+# Local design document (not part of the published plugin)
+/UE4 RenderTarget2D 低延迟 RTSP 多路分发方案设计文档.md
+
 # Unreal Engine generated files
 Binaries/
 Build/

@@ -275,6 +275,5 @@ UE 模块启动时只注册 Ticker，耗时资源采用延迟初始化。调用 
 ├── Source/                        # UE4 module source / UE4 模块源码
 ├── ThirdParty/                    # NVENC headers and ZLMediaKit / 第三方依赖
 ├── UERealtimeStreaming.uplugin    # Plugin descriptor / 插件描述文件
-├── UE4 RenderTarget2D 低延迟 RTSP 多路分发方案设计文档.md
 └── README.md
 ```
