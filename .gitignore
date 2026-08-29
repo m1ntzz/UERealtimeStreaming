@@ -1,0 +1,42 @@
+# Local dependency source/build cache
+.thirdparty-build/
+
+# Unreal Engine generated files
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+Script/
+Plugins/*/Binaries/
+Plugins/*/Intermediate/
+
+# IDE and generated project files
+.vs/
+.vscode/
+.idea/
+*.VC.db
+*.VC.opendb
+*.sdf
+*.sln
+*.suo
+*.opensdf
+*.xcodeproj
+*.xcworkspace
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+
+# Build and diagnostic output
+*.log
+*.pdb
+*.obj
+*.exp
+*.lib
+*.target
+*.modules
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini

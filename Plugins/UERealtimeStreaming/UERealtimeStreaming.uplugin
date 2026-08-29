@@ -1,0 +1,20 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0.0",
+  "FriendlyName": "UE Realtime Streaming",
+  "Description": "Low-latency RenderTarget2D to embedded RTSP streaming through D3D11, NVENC and ZLMediaKit.",
+  "Category": "Media",
+  "CreatedBy": "UERealtimeStreaming",
+  "CanContainContent": false,
+  "IsBetaVersion": true,
+  "Installed": false,
+  "Modules": [
+    {
+      "Name": "UERealtimeStreaming",
+      "Type": "Runtime",
+      "LoadingPhase": "PostEngineInit",
+      "WhitelistPlatforms": [ "Win64" ]
+    }
+  ]
+}
