@@ -140,7 +140,7 @@ For a reliable wired LAN, configure the RTSP player to request RTP over UDP. `rt
 - ZLMediaKit: commit `70bd146aa6320d6b0675aa10b5379deef8c3690b`.
 - ZLMediaKit's license is included at `Plugins/UERealtimeStreaming/ThirdParty/ZLMediaKit/LICENSE`.
 
-No project-level open-source license has been declared. Third-party components remain subject to their respective license terms.
+This project is released under the [MIT License](LICENSE). Third-party components remain subject to their respective license terms.
 
 ## 中文说明
 
@@ -265,7 +265,7 @@ UE 模块启动时只注册 Ticker，耗时资源采用延迟初始化。调用 
 - ZLMediaKit：提交 `70bd146aa6320d6b0675aa10b5379deef8c3690b`。
 - ZLMediaKit 许可证位于 `Plugins/UERealtimeStreaming/ThirdParty/ZLMediaKit/LICENSE`。
 
-项目本身目前未声明开源许可证；第三方组件继续遵循各自的许可证条款。
+本项目采用 [MIT 许可证](LICENSE)；第三方组件继续遵循各自的许可证条款。
 
 ## Repository layout / 仓库结构
 
