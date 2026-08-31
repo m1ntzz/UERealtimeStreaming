@@ -49,9 +49,14 @@ bool FZLMRuntime::Initialize(int32 Port, int32 ThreadCount, bool bWriteLog, cons
     Impl = MakeUnique<FImpl>();
 
     TSharedPtr<IPlugin> Plugin = IPluginManager::Get().FindPlugin(TEXT("UERealtimeStreaming"));
-    const FString DllPath = Plugin.IsValid()
+    FString DllPath = Plugin.IsValid()
         ? FPaths::Combine(Plugin->GetBaseDir(), TEXT("ThirdParty/ZLMediaKit/Bin/Win64/mk_api.dll"))
-        : TEXT("mk_api.dll");
+        : FPaths::Combine(FPlatformProcess::BaseDir(), TEXT("mk_api.dll"));
+    // Build.cs stages runtime DLLs beside the executable in packaged games.
+    if (!IFileManager::Get().FileExists(*DllPath))
+    {
+        DllPath = FPaths::Combine(FPlatformProcess::BaseDir(), TEXT("mk_api.dll"));
+    }
     Impl->DllHandle = FPlatformProcess::GetDllHandle(*DllPath);
     if (!Impl->DllHandle)
     {

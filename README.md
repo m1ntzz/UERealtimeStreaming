@@ -38,7 +38,25 @@ UTextureRenderTarget2D
 
 仓库已经包含所需的 NVENC API 头文件和固定版本的 Win64 ZLMediaKit 运行库。
 
-### 安装方法
+### 预编译包安装（支持纯蓝图项目）
+
+从 [UE4.27.2 / Win64 Release](https://github.com/m1ntzz/UERealtimeStreaming/releases/tag/v1.0.0-ue4.27.2-beta.1) 的 **Assets** 下载 [UERealtimeStreaming-UE4.27.2-Win64.zip](https://github.com/m1ntzz/UERealtimeStreaming/releases/download/v1.0.0-ue4.27.2-beta.1/UERealtimeStreaming-UE4.27.2-Win64.zip)。GitHub 自动生成的 **Source code (zip / tar.gz)** 是源码，不是预编译插件包。
+
+1. 关闭 UE 编辑器。若已安装旧版插件，先备份并移出项目，避免新旧文件混用。
+2. 解压，将 ZIP 中的整个 `UERealtimeStreaming` 文件夹放到 `<你的项目>/Plugins/`，确保路径是 `<你的项目>/Plugins/UERealtimeStreaming/UERealtimeStreaming.uplugin`，不要多嵌套一层目录。
+3. 打开项目，在 **编辑 > 插件** 中搜索并显式启用 **UE Realtime Streaming**，保存并按提示重启。预编译包默认不自动启用；启用后项目 `.uproject` 的 `Plugins` 列表应包含 `{"Name":"UERealtimeStreaming","Enabled":true}`。
+4. 在 **项目设置 > 平台 > Windows > 默认 RHI** 中选择 **DirectX 11** 并重启；运行机器需要支持 NVENC 的 NVIDIA 显卡和驱动。
+5. 按下方“蓝图快速使用”创建配置并调用 **Start Render Target Stream**。无需创建插件 Actor，也无需为项目添加 C++ 类。
+
+**请保留整个插件包，尤其不要删除 `Intermediate`。** 它包含游戏链接需要的 `.obj` 和 `.precompiled` 文件；`Binaries`、`Source`、`Config`、`ThirdParty` 也必须保留。预编译包已启用 `bUsePrecompiled=true`，不适合在删除产物后直接重编译；需要改源码或切换引擎时，请使用下方的源码安装方式。
+
+**编辑器加载插件无需重编译插件，但打包游戏仍需要兼容的 C++ 工具链。** UE 会自动生成临时宿主目标并链接预编译对象，项目业务逻辑仍可保持纯蓝图。本包使用 UE4.27.2（Changelist 18319896，模块 BuildId 17155196）、VS2022 / MSVC 14.40.33813、Windows SDK 10.0.22621.0 构建；不保证旧版 VS2019 工具链能够链接这些对象，也不保证适用于其他引擎构建。
+
+已验证 Editor Development 插件加载、蓝图反射接口，以及空白纯蓝图项目的 Game Development / Shipping 链接。未验证其他构建配置，未复测业务场景的完整打包、GPU 推流和延迟。更多说明见 ZIP 内的 `PRECOMPILED.md`。
+
+可用 PowerShell 的 `Get-FileHash .\UERealtimeStreaming-UE4.27.2-Win64.zip -Algorithm SHA256`，与 Release 中同名 `.sha256` 附件核对校验值。
+
+### 源码安装与编译
 
 1. 将本仓库克隆或复制到 `<你的项目>/Plugins/UERealtimeStreaming`。
 2. 在**项目设置 > 平台 > Windows > 默认 RHI**中选择 DirectX 11，或使用 `-d3d11` 参数启动。
@@ -127,6 +145,8 @@ UE 模块启动时只注册 Ticker，耗时资源采用延迟初始化。调用 
 
 本项目采用 [MIT 许可证](LICENSE)；第三方组件继续遵循各自的许可证条款。
 
+当前预编译包的第三方许可证核查尚未完成：`mk_api.dll` 的部分依赖许可材料仍待补齐，此前检查提示构建依赖中的 GNU getopt（GPL-2.0-or-later）可能已链接进 DLL。本次发布未替换该 DLL；编译、链接测试通过不代表第三方许可证合规审查通过，进一步分发前应核查相关义务。
+
 ## English
 
 UERealtimeStreaming is a low-latency Unreal Engine 4.27 runtime plugin that streams a `UTextureRenderTarget2D` as H.264 over an embedded RTSP server on Windows.
@@ -163,7 +183,25 @@ The video path stays on the GPU. It does not use `ReadPixels`, CPU color convers
 
 The repository includes the required NVENC API headers and the pinned Win64 ZLMediaKit runtime.
 
-### Installation
+### Precompiled installation (Blueprint-only projects supported)
+
+Open the [UE4.27.2 / Win64 release](https://github.com/m1ntzz/UERealtimeStreaming/releases/tag/v1.0.0-ue4.27.2-beta.1) and download [UERealtimeStreaming-UE4.27.2-Win64.zip](https://github.com/m1ntzz/UERealtimeStreaming/releases/download/v1.0.0-ue4.27.2-beta.1/UERealtimeStreaming-UE4.27.2-Win64.zip) from **Assets**. GitHub's automatic **Source code (zip / tar.gz)** downloads do not contain the precompiled plugin.
+
+1. Close the UE editor. Back up and move any old plugin installation out of the project to avoid mixing versions.
+2. Extract the complete `UERealtimeStreaming` folder into `<YourProject>/Plugins/`. The descriptor must be at `<YourProject>/Plugins/UERealtimeStreaming/UERealtimeStreaming.uplugin`, without an extra nested directory.
+3. Open the project, explicitly enable **UE Realtime Streaming** under **Edit > Plugins**, save, and restart when prompted. The package is not enabled by default; your `.uproject` plugin list should contain `{"Name":"UERealtimeStreaming","Enabled":true}` after enabling it.
+4. Set **Project Settings > Platforms > Windows > Default RHI** to **DirectX 11** and restart. An NVENC-capable NVIDIA GPU and driver are required at runtime.
+5. Follow the Blueprint quick start below and call **Start Render Target Stream**. No plugin Actor or user-written C++ class is required.
+
+**Keep the complete package, especially `Intermediate`.** It contains the `.obj` and `.precompiled` files required for game linking. Keep `Binaries`, `Source`, `Config`, and `ThirdParty` as well. The package sets `bUsePrecompiled=true`; do not delete its build products and attempt to rebuild it. Use the source installation below when modifying code or changing the engine build.
+
+**Editor loading does not require recompiling the plugin, but packaging a game still needs a compatible C++ toolchain.** UE automatically generates a temporary host target and links the precompiled objects; your gameplay can remain entirely Blueprint-based. This package was built with UE4.27.2 (changelist 18319896, module BuildId 17155196), VS2022 / MSVC 14.40.33813, and Windows SDK 10.0.22621.0. Compatibility with older VS2019 toolchains or other engine builds is not guaranteed.
+
+Verified Editor Development loading, reflected Blueprint APIs, and Game Development/Shipping linking in an empty Blueprint-only project. Other build configurations, complete application packaging, actual GPU streaming, and latency were not retested. See `PRECOMPILED.md` inside the ZIP for details.
+
+Use PowerShell's `Get-FileHash .\UERealtimeStreaming-UE4.27.2-Win64.zip -Algorithm SHA256` and compare it with the accompanying `.sha256` release asset.
+
+### Source installation and compilation
 
 1. Clone or copy this repository to `<YourProject>/Plugins/UERealtimeStreaming`.
 2. Set **Project Settings > Platforms > Windows > Default RHI** to DirectX 11, or launch with `-d3d11`.
@@ -266,6 +304,8 @@ For a reliable wired LAN, configure the RTSP player to request RTP over UDP. `rt
 - ZLMediaKit's license is included at `ThirdParty/ZLMediaKit/LICENSE`.
 
 This project is released under the [MIT License](LICENSE). Third-party components remain subject to their respective license terms.
+
+The precompiled package's third-party license review is incomplete: some dependency notices for `mk_api.dll` still need to be supplied, and previous checks indicate that GNU getopt (GPL-2.0-or-later) from its build dependencies may be linked into the DLL. This release does not replace that DLL. Successful compile/link tests are not license clearance; review the applicable obligations before further redistribution.
 
 ## 仓库结构 / Repository layout
 

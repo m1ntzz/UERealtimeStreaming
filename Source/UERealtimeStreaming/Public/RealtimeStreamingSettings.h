@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "Engine/DeveloperSettings.h"
+#include "Engine/EngineTypes.h"
 #include "RealtimeStreamingSettings.generated.h"
 
 UCLASS(Config=UERealtimeStreaming, DefaultConfig, meta=(DisplayName="Realtime RTSP Streaming"))
