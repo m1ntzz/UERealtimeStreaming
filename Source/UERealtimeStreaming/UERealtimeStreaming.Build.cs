@@ -17,6 +17,11 @@ public class UERealtimeStreaming : ModuleRules
             "Projects"
         });
 
+        if (Target.bBuildEditor)
+        {
+            PrivateDependencyModuleNames.Add("UnrealEd");
+        }
+
         bool bSupportedPlatform = Target.Platform == UnrealTargetPlatform.Win64;
         PublicDefinitions.Add("WITH_UE_REALTIME_STREAMING=" + (bSupportedPlatform ? "1" : "0"));
 

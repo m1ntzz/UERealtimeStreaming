@@ -16,6 +16,13 @@ public:
     FRealtimeStreamManager& GetStreamManager() const;
 
 private:
+#if WITH_EDITOR
+    void HandleEndPIE(bool bIsSimulating);
+#endif
+
     TUniquePtr<FRealtimeStreamManager> StreamManager;
     FDelegateHandle TickerHandle;
+#if WITH_EDITOR
+    FDelegateHandle EndPIEHandle;
+#endif
 };
